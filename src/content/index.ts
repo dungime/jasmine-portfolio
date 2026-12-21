@@ -5,7 +5,15 @@ import type { Locale } from "@/i18n/config";
 import en from "./en.json";
 import vi from "./vi.json";
 
-export type SiteContent = typeof en;
+type CareerRoute = (typeof en)["careerRoute"];
+type CareerStation = CareerRoute["stations"][number];
+
+export type SiteContent = Omit<typeof en, "careerRoute"> & {
+  careerRoute: Omit<CareerRoute, "stations"> & {
+    // Not every station has a company site (e.g. a personal product).
+    stations: (Omit<CareerStation, "website"> & { website?: string })[];
+  };
+};
 
 // Typed against en.json, so a section or field missing from another locale's
 // file is a type error.
