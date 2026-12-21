@@ -3,9 +3,10 @@
 Nội dung nằm trong `en.json` và `vi.json`, tại `projects.items`.
 Giữ cùng `id` dự án, `id` section và cấu trúc ở hai ngôn ngữ.
 
-Để tạm ẩn dự án, thêm `"hidden": true` vào dự án trong cả hai file.
-Dự án sẽ không xuất hiện ở trang chủ, mục dự án khác hoặc các trang được
-export khi build. Đổi thành `false` hoặc xóa trường này để hiển thị lại.
+Chỉ dự án có `"featured": true` mới xuất hiện trong Featured Works và mục dự án
+liên quan. Bỏ cờ hoặc đặt `false` để ẩn khỏi các danh sách này. Trang chi tiết
+trực tiếp vẫn được export để có thể truy cập bằng URL. Dùng `"hidden": true`
+khi cần ẩn hoàn toàn dự án khỏi nội dung và bản export.
 
 ## Dùng mẫu case study chung
 
@@ -53,9 +54,11 @@ Các dự án chưa có `caseStudy` tiếp tục dùng mẫu chi tiết cơ bả
   Dùng đường dẫn `/assets/...`, không thêm `public` hoặc base path triển khai.
   Nếu không có `alt`, caption được dùng làm nội dung thay thế.
   Thêm `openLabel` (dịch cho từng ngôn ngữ) để cho phép mở ảnh gốc trong tab mới,
-  hữu ích cho ảnh bảng dữ liệu dày đặc. Bỏ trường này để giữ ảnh tĩnh.
+  hữu ích cho ảnh bảng dữ liệu dày đặc. Dùng `previewCrop: true` để cắt phần xem
+  trước ở đầu ảnh cao. Bỏ `openLabel` để giữ ảnh tĩnh.
 - `team`: thông tin bổ sung dạng `{ "label": "...", "value": "..." }`.
 - `techTags`: danh sách công nghệ, có thể bỏ nếu không cần.
+- `gallery`: danh sách ảnh trong một section, mỗi ảnh dùng cùng cấu trúc như `heroImage`.
 
 ### Sections
 
@@ -122,7 +125,10 @@ sơ đồ dọc; mỗi bước hỗ trợ `icon` và `framed: true` để thêm 
 Specification và Verification.
 Mục so sánh SDD và Vibe Coding dùng `comparison`, gồm `columns` (tiêu đề cột),
 `rows` (các hàng với số ô khớp số cột) và `note` (ghi chú dưới bảng).
-Các mục bối cảnh, ví dụ và bài học hiện dùng `placeholder` để hiển thị
+Mục ví dụ có phần “The specs must flow” trong `explanations`: mỗi phần gồm
+`title`, `paragraphs`, `diagram` và `conclusion`. Sơ đồ dùng `unframedNodes: true`
+để bỏ viền từng bước và `feedback` cho dòng phản hồi cập nhật spec.
+Các mục bối cảnh và bài học hiện dùng `placeholder` để hiển thị
 khối chờ nội dung. Xóa `placeholder` ở từng mục rồi thêm `description`, `cards`,
 `features`, `steps` hoặc các trường của mẫu chung ở trên.
 

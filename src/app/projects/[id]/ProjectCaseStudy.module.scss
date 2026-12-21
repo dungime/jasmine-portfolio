@@ -110,6 +110,12 @@
   }
 }
 
+.screenshotPreview img {
+  height: clamp(240px, 35vw, 380px);
+  object-fit: cover;
+  object-position: top center;
+}
+
 .screenshotOpener {
   display: block;
   border-radius: $radius-sm;
@@ -244,6 +250,30 @@
 }
 
 .connector { display: block; font-size: 26px; padding-block: 8px; }
+
+.unframedNodes {
+  .node {
+    border: 0;
+    background: none;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .connector { color: $color-gray-light; font-size: 20px; }
+}
+
+.feedback {
+  color: $color-gray;
+  font-size: 12px;
+}
+
+.explanation {
+  font-size: 16px;
+
+  h3 { font-family: $font-sans; font-size: 18px; line-height: 1.5; }
+  > p { margin-top: 18px; }
+  + .explanation { margin-top: 36px; }
+}
 
 .branches, .branchConnectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .branchConnectors { font-size: 24px; padding-block: 8px; }

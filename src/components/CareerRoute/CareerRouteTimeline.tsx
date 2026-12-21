@@ -166,7 +166,7 @@ export function CareerRouteTimeline() {
 
               <div className={styles.node}>
                 <span className={styles.nodeIcon}>{icons[station.icon as IconName]}</span>
-                <span className={styles.nodeNumber}>{station.number}</span>
+                {/* <span className={styles.nodeNumber}>{station.number}</span> */}
               </div>
             </Reveal>
           );

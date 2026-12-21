@@ -38,7 +38,7 @@ function ProjectScreenshot({ image, hero = false, full = false, card = false }: 
   );
 
   const figure = (
-    <figure className={`${styles.screenshot} ${card ? styles.heroVisual : ""}`}>
+    <figure className={`${styles.screenshot} ${card ? styles.heroVisual : ""} ${image.previewCrop ? styles.screenshotPreview : ""}`}>
       {screenshot}
       <figcaption>
         {image.caption}
@@ -72,7 +72,7 @@ function Diagram({ content, inset = false, standalone = false }: {
   );
 
   return (
-    <figure className={`${styles.diagram} ${inset ? styles.insetDiagram : ""} ${standalone ? styles.foundationDiagram : ""}`}>
+    <figure className={`${styles.diagram} ${inset ? styles.insetDiagram : ""} ${standalone ? styles.foundationDiagram : ""} ${content.unframedNodes ? styles.unframedNodes : ""}`}>
       {content.nodes.map((node, index) => (
         <Fragment key={node.title}>
           {index > 0 && <span className={styles.connector} aria-hidden="true">↓</span>}
@@ -107,6 +107,10 @@ function Diagram({ content, inset = false, standalone = false }: {
           ))}
         </div>
       )}
+      {content.feedback && <div className={styles.feedback}>
+        <span className={styles.connector} aria-hidden="true">↻</span>
+        <p>{content.feedback}</p>
+      </div>}
       {content.caption && <figcaption>{content.caption}</figcaption>}
     </figure>
   );
@@ -216,8 +220,19 @@ function CaseStudySection({ section }: { section: ProjectSection }) {
         ))}
       </div>}
       {section.features?.map((feature) => <EngineeringFeature key={feature.title} feature={feature} />)}
+      {section.gallery && <div className={styles.screenshotGrid}>
+        {section.gallery.map((image) => <ProjectScreenshot key={image.src} image={image} card />)}
+      </div>}
       {section.lead && <p className={styles.ownershipLead}>{section.lead}</p>}
       {section.description && <p className={styles.ownershipDescription}>{section.description}</p>}
+      {section.explanations?.map((explanation) => (
+        <div className={styles.explanation} key={explanation.title}>
+          <h3>{explanation.title}</h3>
+          {explanation.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {explanation.diagram && <Diagram content={explanation.diagram} standalone />}
+          {explanation.conclusion && <p>{explanation.conclusion}</p>}
+        </div>
+      ))}
       {section.supportingItems && <dl className={styles.supportingItems}>
         {section.supportingItems.map((item) => <div key={item.title}>
           <dt>{item.title}</dt><dd>{item.body}</dd>

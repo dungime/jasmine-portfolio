@@ -6,10 +6,13 @@ export interface ProjectImage {
   caption: string;
   alt?: string;
   openLabel?: string;
+  previewCrop?: boolean;
 }
 
 export interface ProjectDiagram {
   nodes: { title: string; detail?: string }[];
+  unframedNodes?: boolean;
+  feedback?: string;
   branches?: string[];
   sharedResource?: string;
   input?: string[];
@@ -36,6 +39,7 @@ export interface ProjectSection {
   eyebrow: string;
   title: string;
   placeholder?: string;
+  gallery?: ProjectImage[];
   showcases?: {
     title: string;
     subhead: string;
@@ -55,6 +59,12 @@ export interface ProjectSection {
   lead?: string;
   description?: string;
   diagram?: ProjectDiagram;
+  explanations?: {
+    title: string;
+    paragraphs: string[];
+    diagram?: ProjectDiagram;
+    conclusion?: string;
+  }[];
   stepsLayout?: string;
   steps?: { title: string; body: string; icon?: string; framed?: boolean }[];
   comparison?: {

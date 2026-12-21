@@ -22,6 +22,20 @@ export function getContent(locale: Locale): SiteContent {
   };
 }
 
+export function getFeaturedProjects(items: SiteContent["projects"]["items"]): SiteContent["projects"]["items"] {
+  return items
+    .filter((project) => "featured" in project && project.featured === true)
+    .sort((left, right) => {
+      const leftOrder = "featuredOrder" in left && typeof left.featuredOrder === "number"
+        ? left.featuredOrder
+        : Number.MAX_SAFE_INTEGER;
+      const rightOrder = "featuredOrder" in right && typeof right.featuredOrder === "number"
+        ? right.featuredOrder
+        : Number.MAX_SAFE_INTEGER;
+      return leftOrder - rightOrder;
+    });
+}
+
 /**
  * Content for the locale currently selected in LocaleProvider. Client
  * Components only — it re-renders them in place when the language changes.

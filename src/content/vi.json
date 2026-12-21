@@ -163,6 +163,7 @@
     "items": [
       {
         "id": "spec-driven-development-with-coding-agents",
+        "featured": false,
         "title": "Spec-Driven Development with Coding Agents",
         "subtitle": "Case Study · Sắp có nội dung",
         "category": "AI & Developer Workflow",
@@ -256,7 +257,57 @@
               "id": "examples",
               "eyebrow": "03 / VÍ DỤ",
               "title": "Spec & coding agents trong thực tế",
-              "placeholder": "Nội dung sẽ được bổ sung."
+              "explanations": [
+                {
+                  "title": "A. \"The specs must flow\"",
+                  "paragraphs": [
+                    "Trong ngữ cảnh này, flow không chỉ có nghĩa là di chuyển.",
+                    "Nó nhấn mạnh rằng specification không nên là một tài liệu được viết xong rồi bỏ quên.",
+                    "Spec cần được sử dụng trong suốt quá trình:"
+                  ],
+                  "diagram": {
+                    "unframedNodes": true,
+                    "nodes": [
+                      {
+                        "title": "Product Owner / Business Analyst",
+                        "detail": "Xác định nhu cầu và viết spec"
+                      },
+                      {
+                        "title": "AI Coding Agent / Developer",
+                        "detail": "Dựa vào spec để triển khai"
+                      },
+                      {
+                        "title": "QA / Reviewer",
+                        "detail": "Dựa vào spec để kiểm thử, nghiệm thu"
+                      }
+                    ],
+                    "feedback": "Phản hồi được đưa trở lại để cập nhật spec khi cần"
+                  },
+                  "conclusion": "Như vậy, spec đóng vai trò kết nối giữa người đưa ra ý tưởng, người triển khai và người kiểm tra."
+                },
+                {
+                  "title": "B. Bước 1 · Thiết lập Project Constitution",
+                  "paragraphs": [
+                    "Với Interactive 360° Product Viewer, tôi bắt đầu từ bản yêu cầu của stakeholder trong README.md của dự án. Tôi giao cho coding agent nhiệm vụ chuẩn bị Project Constitution, bộ đặc tả cấp dự án gồm ba tài liệu dưới đây.",
+                    "Prompt mở đầu yêu cầu agent đọc README, đặt câu hỏi về mục tiêu, lựa chọn kỹ thuật và lộ trình, rồi chờ tôi xác nhận các quyết định quan trọng trước khi tạo bất kỳ file nào. Phạm vi của bước này chỉ gồm làm rõ yêu cầu và viết tài liệu."
+                  ]
+                }
+              ],
+              "supportingItems": [
+                {
+                  "title": "specs/mission.md",
+                  "body": "Xác định người dùng mục tiêu, vấn đề họ cần giải quyết và mục tiêu của sản phẩm."
+                },
+                {
+                  "title": "specs/tech-stack.md",
+                  "body": "Ghi lại các lựa chọn công nghệ đã thống nhất và những ràng buộc kỹ thuật áp dụng cho toàn dự án."
+                },
+                {
+                  "title": "specs/roadmap.md",
+                  "body": "Xác định phạm vi bản đầu tiên, các mốc và thứ tự ưu tiên cho từng giai đoạn."
+                }
+              ],
+              "takeaway": "Sau khi Project Constitution được duyệt, tôi dùng nó làm căn cứ để viết feature spec cho từng tính năng, xác định hành vi và tiêu chí nghiệm thu. Sau đó, tôi lần lượt lập kế hoạch triển khai, viết code và kiểm chứng kết quả dựa trên feature spec."
             },
             {
               "id": "sdd-vs-vibe-coding",
@@ -303,6 +354,8 @@
       },
       {
         "id": "nexstox-nxmarket",
+        "featured": true,
+        "featuredOrder": 2,
         "caseStudy": {
           "hero": {
             "eyebrow": "DỰ ÁN THỰC TẾ · FINTECH",
@@ -624,6 +677,8 @@
       },
       {
         "id": "e-learning-platform",
+        "featured": true,
+        "featuredOrder": 3,
         "caseStudy": {
           "hero": {
             "eyebrow": "E-LEARNING · DỰ ÁN FRONTEND",
@@ -944,7 +999,9 @@
       },
       {
         "id": "cleaning-services-dashboard",
-        "title": "Dashboard dịch vụ vệ sinh",
+        "featured": true,
+        "featuredOrder": 1,
+        "title": "Dashboard quản trị dịch vụ vệ sinh",
         "subtitle": "Nền tảng quản lý vận hành",
         "category": "Vận hành",
         "description": "Nền tảng quản trị đa phân hệ dành cho dịch vụ vệ sinh, hoạt động bảo trì, kho vật tư và các quy trình vận hành hằng ngày liên quan.",
@@ -1022,7 +1079,7 @@
           "hero": {
             "layout": "full",
             "eyebrow": "DỰ ÁN FRONTEND / DASHBOARD VẬN HÀNH",
-            "title": "Dashboard dịch vụ vệ sinh",
+            "title": "Dashboard quản trị dịch vụ vệ sinh",
             "lead": "Nền tảng quản trị đa phân hệ dành cho dịch vụ vệ sinh, hoạt động bảo trì, kho vật tư và các quy trình vận hành hằng ngày liên quan.",
             "description": "Tôi tham gia thiết lập dự án frontend và triển khai nhiều phân hệ quản trị, chuyển bộ thiết kế giao diện lớn thành các trang hoạt động thực tế cho dịch vụ vệ sinh, bảo trì, kho MRO và các nghiệp vụ liên quan. Frontend chủ yếu sử dụng Ant Design, kết hợp React state và các API Form của Ant Design để quản lý form tương tác và giao diện dữ liệu.",
             "meta": [
@@ -1203,6 +1260,7 @@
       },
       {
         "id": "shopify-theme-development",
+        "featured": false,
         "title": "Phát triển & tùy chỉnh theme Shopify",
         "subtitle": "Dự án freelance · Thương mại điện tử",
         "category": "Dự án freelance · Thương mại điện tử",
@@ -1519,6 +1577,7 @@
       },
       {
         "id": "english-with-j",
+        "featured": false,
         "title": "English with J",
         "thumbnail": "/assets/projects/english-with-j-thumbnail.svg",
         "subtitle": "Dự án cá nhân · Đang phát triển",
@@ -1760,6 +1819,161 @@
           "summary": "Sản phẩm học tiếng Anh cá nhân đang phát triển, tập trung vào luyện nghe có hướng dẫn, dictation theo đoạn và shadowing với phụ đề đồng bộ."
         },
         "learnings": []
+      },
+      {
+        "id": "odoo-elearning-platform",
+        "featured": true,
+        "featuredOrder": 4,
+        "title": "Devera Online — Nền tảng học trực tuyến trên Odoo",
+        "subtitle": "Nền tảng e-learning trên Odoo",
+        "category": "SaaS · Công nghệ giáo dục",
+        "cardEyebrow": "SaaS · Công nghệ giáo dục",
+        "description": "Tôi phụ trách chính việc tùy chỉnh giao diện học viên trên nền tảng SaaS sử dụng Odoo, từ đăng ký khóa học, xem bài giảng đến làm bài kiểm tra và quản lý tài khoản. Tôi cũng hướng dẫn một lập trình viên mới cùng triển khai giao diện.",
+        "thumbnail": "/assets/projects/devera-online-homepage.webp",
+        "thumbnailPosition": "top center",
+        "overview": [
+          {
+            "label": "Vai trò",
+            "value": "Phụ trách chính frontend và hướng dẫn thành viên mới"
+          },
+          {
+            "label": "Nhóm frontend",
+            "value": "2 lập trình viên"
+          },
+          {
+            "label": "Nền tảng",
+            "value": "Odoo"
+          }
+        ],
+        "context": "",
+        "challenges": [],
+        "solutions": [],
+        "impact": {
+          "metrics": [],
+          "summary": ""
+        },
+        "learnings": [],
+        "tags": [
+          "Odoo"
+        ],
+        "seoTitle": "Devera Online — Nền tảng học trực tuyến trên Odoo | Jasmine",
+        "seoDescription": "Devera Online là nền tảng học trực tuyến SaaS trên Odoo. Tôi tùy chỉnh giao diện tìm khóa học, bài giảng, kiểm tra và quản lý tài khoản, đồng thời hướng dẫn một lập trình viên frontend mới.",
+        "caseStudy": {
+          "hero": {
+            "layout": "split",
+            "eyebrow": "SAAS · CÔNG NGHỆ GIÁO DỤC",
+            "title": "Devera Online — Nền tảng học trực tuyến trên Odoo",
+            "lead": "Giao diện tìm khóa học, bài giảng và bài kiểm tra dành cho học viên trên Odoo.",
+            "description": "Devera Online là nền tảng học trực tuyến theo mô hình SaaS, được xây dựng trên Odoo. Học viên có thể tìm khóa học, xem video bài giảng, làm bài tập và theo dõi điểm số. Tôi phụ trách chính phần frontend, tùy chỉnh giao diện theo thiết kế dựa trên các chức năng có sẵn của Odoo.",
+            "meta": [
+              {
+                "label": "Vai trò",
+                "value": "Phụ trách chính frontend và hướng dẫn thành viên mới"
+              },
+              {
+                "label": "Nhóm frontend",
+                "value": "2 lập trình viên"
+              },
+              {
+                "label": "Nền tảng",
+                "value": "Odoo"
+              }
+            ],
+            "techTags": [
+              "Odoo"
+            ],
+            "heroImage": {
+              "src": "/assets/projects/devera-online-course-overview.webp",
+              "width": 1440,
+              "height": 3764,
+              "caption": "Tổng quan, đề cương và khu vực đăng ký khóa học",
+              "alt": "Trang khóa học hiển thị phần tổng quan, đề cương và khu vực đăng ký.",
+              "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+              "previewCrop": true
+            }
+          },
+          "sections": [
+            {
+              "id": "contributions",
+              "eyebrow": "01 / ĐÓNG GÓP",
+              "title": "Đóng góp chính",
+              "cards": [
+                {
+                  "title": "Tìm và đăng ký khóa học",
+                  "body": "Tùy chỉnh trang chủ, trang chi tiết khóa học, đề cương, đánh giá của học viên và các màn hình đăng ký.",
+                  "icon": "graduationCap"
+                },
+                {
+                  "title": "Bài học và kiểm tra",
+                  "body": "Điều chỉnh bố cục trang bài giảng video, tài liệu khóa học, phần chữa bài tập và bảng điểm cuối khóa.",
+                  "icon": "clipboard"
+                },
+                {
+                  "title": "Tài khoản học viên",
+                  "body": "Tùy chỉnh giao diện đăng ký tài khoản, cài đặt hồ sơ và trình chọn ngôn ngữ.",
+                  "icon": "people"
+                },
+                {
+                  "title": "Hướng dẫn thành viên mới",
+                  "body": "Hướng dẫn một lập trình viên frontend mới cùng triển khai giao diện.",
+                  "icon": "check"
+                }
+              ]
+            },
+            {
+              "id": "screenshots",
+              "eyebrow": "02 / ẢNH GIAO DIỆN",
+              "title": "Một số màn hình",
+              "gallery": [
+                {
+                  "src": "/assets/projects/devera-online-course-reviews.webp",
+                  "width": 1440,
+                  "height": 2663,
+                  "caption": "Phân bố điểm đánh giá và nhận xét của học viên",
+                  "alt": "Trang khóa học hiển thị phân bố điểm đánh giá và các nhận xét của học viên.",
+                  "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+                  "previewCrop": true
+                },
+                {
+                  "src": "/assets/projects/devera-online-course-material.webp",
+                  "width": 1440,
+                  "height": 2683,
+                  "caption": "Trình phát video và tài liệu theo tuần",
+                  "alt": "Trang bài học hiển thị trình phát video và tài liệu khóa học theo tuần.",
+                  "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+                  "previewCrop": true
+                },
+                {
+                  "src": "/assets/projects/devera-online-exam-feedback.webp",
+                  "width": 1440,
+                  "height": 1240,
+                  "caption": "Kết quả bài tập và đáp án từng câu",
+                  "alt": "Trang kiểm tra hiển thị câu trả lời đã nộp và phần chữa đáp án.",
+                  "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+                  "previewCrop": true
+                },
+                {
+                  "src": "/assets/projects/devera-online-final-grades.webp",
+                  "width": 1440,
+                  "height": 1352,
+                  "caption": "Điểm từng bài và kết quả cuối khóa",
+                  "alt": "Trang kết quả cuối khóa liệt kê điểm từng bài và tổng điểm.",
+                  "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+                  "previewCrop": true
+                },
+                {
+                  "src": "/assets/projects/devera-online-sign-up.webp",
+                  "width": 1440,
+                  "height": 1219,
+                  "caption": "Biểu mẫu đăng ký và trình chọn ngôn ngữ",
+                  "alt": "Biểu mẫu đăng ký với trình chọn ngôn ngữ đang mở.",
+                  "openLabel": "Mở ảnh kích thước đầy đủ trong tab mới",
+                  "previewCrop": true
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useContent } from "@/content";
+import { getFeaturedProjects, useContent } from "@/content";
 import type { ProjectCaseStudyContent } from "@/content/project-detail";
 import styles from "./page.module.scss";
 import { withBasePath } from "@/lib/base-path";
@@ -47,7 +47,7 @@ export function ProjectDetail({ id }: { id: string }) {
 
   const caseStudy: ProjectCaseStudyContent | undefined = project.caseStudy;
   const hasCaseStudy = Boolean(caseStudy);
-  const otherProjects = items.filter((item) => item.id !== id);
+  const otherProjects = getFeaturedProjects(items).filter((item) => item.id !== id);
 
   const screenshots = project.screenshots ?? [];
   const solutions: Solution[] = project.solutions;
@@ -229,7 +229,10 @@ export function ProjectDetail({ id }: { id: string }) {
                         alt={other.title}
                         fill
                         sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 280px"
-                        style={{ objectFit: "cover" }}
+                        style={{
+                          objectFit: "cover",
+                          objectPosition: "thumbnailPosition" in other ? other.thumbnailPosition : "center",
+                        }}
                       />
                     )}
                   </div>

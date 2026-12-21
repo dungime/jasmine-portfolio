@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Projects.module.scss";
-import { useContent } from "@/content";
+import { getFeaturedProjects, useContent } from "@/content";
 import { ArrowUpRightIcon, icons, techLogos, techIcons } from "@/components/icons";
 import { withBasePath } from "@/lib/base-path";
 
 export function Projects() {
   const { projects } = useContent();
+  const featuredProjects = getFeaturedProjects(projects.items);
 
   return (
     <section id="projects" className={styles.section}>
@@ -25,7 +26,7 @@ export function Projects() {
       </div>
 
       <div className={styles.grid}>
-        {projects.items.map((project) => (
+        {featuredProjects.map((project) => (
           <Link key={project.id} href={`/projects/${project.id}`} className={styles.card}>
             <div className={styles.thumb}>
               {project.thumbnail && (
@@ -34,7 +35,10 @@ export function Projects() {
                   alt={project.title}
                   fill
                   sizes="(max-width: 760px) 100vw, 50vw"
-                  style={{ objectFit: "cover" }}
+                  style={{
+                    objectFit: "cover",
+                    objectPosition: "thumbnailPosition" in project ? project.thumbnailPosition : "center",
+                  }}
                 />
               )}
             </div>
